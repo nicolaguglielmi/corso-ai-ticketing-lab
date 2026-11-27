@@ -18,3 +18,8 @@ Se avete scritto le vostre, confrontatele con queste: guardate soprattutto la `d
 ## Esempio di PRD
 
 `docs/specs/chiusura-automatica/prd.md` è un PRD prodotto con la skill `/prd` di riferimento sulla richiesta della chiusura automatica: un esempio di forma per criteri, test e casi di errore.
+
+## Soluzioni della sessione 4
+
+- `specs/classificazione/design.md`, `issues.md`, `errori-v1.md`: design, issue e tabella degli errori della classificazione, le soluzioni dei lab 3.1, 3.2 e 4.1. Il codice corrispondente è in `app/classificazione/`, il prompt in `prompts/classificazione_v1.md`.
+- `adr/ADR-001-esempio.md`: un ADR su chiamata sincrona o coda asincrona, la soluzione del compito della sessione 4.

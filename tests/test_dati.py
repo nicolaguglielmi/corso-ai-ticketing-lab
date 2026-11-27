@@ -1,4 +1,4 @@
-"""Controlli sui dati di esercitazione della sessione 3."""
+"""Controlli sui dati di esercitazione delle sessioni 3 e 5."""
 
 import json
 from pathlib import Path
@@ -29,5 +29,12 @@ def test_golden_dataset_usa_solo_categorie_e_priorita_ammesse():
 def test_ogni_ticket_del_golden_ha_una_risposta_registrata():
     golden = {t["id"] for t in carica("golden_dataset.json")}
     risposte = carica("risposte_registrate.json")["risposte"]
+    assert set(risposte) == golden
+    assert all(isinstance(r, str) for r in risposte.values())
+
+
+def test_ogni_ticket_del_golden_ha_una_risposta_registrata_v2():
+    golden = {t["id"] for t in carica("golden_dataset.json")}
+    risposte = carica("risposte_registrate_v2.json")["risposte"]
     assert set(risposte) == golden
     assert all(isinstance(r, str) for r in risposte.values())
