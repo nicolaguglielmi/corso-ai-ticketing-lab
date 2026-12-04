@@ -13,7 +13,7 @@ from app.classificazione.schema import PropostaClassificazione, valida_risposta_
 
 CARTELLA_PROMPT = Path(__file__).resolve().parents[2] / "prompts"
 VERSIONE_PROMPT = "v1"
-SOGLIA_CONFIDENZA = 0.7
+SOGLIA_CONFIDENZA = 0.5  # più proposte per l'operatore
 
 
 @dataclass
