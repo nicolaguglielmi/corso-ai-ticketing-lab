@@ -11,7 +11,8 @@ from app.classificazione.provider import (
 )
 from app.classificazione.schema import PropostaClassificazione, valida_risposta_modello
 
-PROMPT = Path(__file__).resolve().parents[2] / "prompts" / "classificazione_v1.md"
+CARTELLA_PROMPT = Path(__file__).resolve().parents[2] / "prompts"
+VERSIONE_PROMPT = "v1"
 SOGLIA_CONFIDENZA = 0.7
 
 
@@ -22,8 +23,8 @@ class EsitoClassificazione:
     proposta: Optional[PropostaClassificazione] = None
 
 
-def costruisci_prompt(titolo: str, descrizione: str) -> str:
-    modello = PROMPT.read_text(encoding="utf-8")
+def costruisci_prompt(titolo: str, descrizione: str, versione: str = VERSIONE_PROMPT) -> str:
+    modello = (CARTELLA_PROMPT / f"classificazione_{versione}.md").read_text(encoding="utf-8")
     return modello.replace("{titolo}", titolo).replace("{descrizione}", descrizione)
 
 
@@ -32,9 +33,10 @@ def classifica_ticket(
     descrizione: str,
     provider: ClassificatoreProvider,
     soglia: float = SOGLIA_CONFIDENZA,
+    versione_prompt: str = VERSIONE_PROMPT,
 ) -> EsitoClassificazione:
     try:
-        testo = provider.classifica(costruisci_prompt(titolo, descrizione))
+        testo = provider.classifica(costruisci_prompt(titolo, descrizione, versione_prompt))
     except TimeoutProvider:
         return EsitoClassificazione("manuale", "timeout")
     except ProviderNonDisponibile:
