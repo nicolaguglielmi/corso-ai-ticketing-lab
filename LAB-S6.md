@@ -54,7 +54,7 @@ Un subagent è un file in `.claude/agents/<nome>.md`: in testa nome, descrizione
 
 ### Partenza guidata (5 minuti, plenaria)
 
-Tutti insieme: digitate `/agents` in Claude Code e guardate cosa c'è. Poi leggiamo insieme le regole di sicurezza che il revisore deve controllare: sono già scritte, in `CLAUDE.md` e in `docs/richieste/classificazione-risposte-po.md`.
+Tutti insieme leggiamo insieme le regole di sicurezza che il revisore deve controllare: sono già scritte, in `CLAUDE.md` e in `docs/richieste/classificazione-risposte-po.md`.
 
 ### Passi (nelle stanze)
 
@@ -72,13 +72,13 @@ Tutti insieme: digitate `/agents` in Claude Code e guardate cosa c'è. Poi leggi
 
 ### Fatto quando
 
-- `/agents` mostra `revisore-sicurezza` con soli strumenti di lettura;
+- alla domanda "Quali subagent hai a disposizione?" Claude Code elenca `revisore-sicurezza` con soli strumenti di lettura (il comando `/agents` è stato rimosso dalle versioni recenti);
 - la tabella di verifica ha almeno quattro righe, con almeno un falso positivo o un problema mancato, se ci sono;
 - sapete dire perché il revisore non ha `Edit`.
 
 ### Se vi bloccate
 
-- Il subagent non compare in `/agents`: controllate che il file sia in `.claude/agents/` e che l'intestazione tra le due righe `---` sia corretta. Riaprite Claude Code.
+- Claude Code non vede il subagent: controllate che il file sia in `.claude/agents/` e che l'intestazione tra le due righe `---` sia corretta. Riaprite Claude Code.
 - Claude Code fa la revisione da solo invece di usare il subagent: chiedetelo per nome, come nel prompt del passo 2.
 - Il revisore trova troppe cose: chiedetegli di ordinare per gravità e tenete le prime cinque.
 

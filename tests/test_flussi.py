@@ -108,8 +108,9 @@ def test_cancellazione_senza_token_restituisce_403(client, ticket_base):
     assert client.delete(f"/tickets/{t['id']}").status_code == 403
 
 
-def test_cancellazione_con_token(client, ticket_base):
+def test_cancellazione_con_token(client, ticket_base, monkeypatch):
+    monkeypatch.setattr(config, "ADMIN_TOKEN", "token-di-prova")
     t = _crea(client, ticket_base)
-    r = client.delete(f"/tickets/{t['id']}", headers={"X-Admin-Token": config.ADMIN_TOKEN})
+    r = client.delete(f"/tickets/{t['id']}", headers={"X-Admin-Token": "token-di-prova"})
     assert r.status_code == 204
     assert client.get(f"/tickets/{t['id']}").status_code == 404

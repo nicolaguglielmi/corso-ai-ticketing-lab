@@ -53,7 +53,8 @@ def test_p1_proposto_come_p2_non_e_un_p1_sottovalutato():
 
 def test_baseline_v1_sulle_risposte_registrate():
     r = valuta(carica("golden_dataset.json"), carica("risposte_registrate.json")["risposte"])
-    assert r.proposte == 31
+    # 30 e non 31: dal lab 6.2 la bozza con link del G40 è rifiutata dallo schema
+    assert r.proposte == 30
     assert r.categoria_corretta == 28
     assert r.p1_sottovalutati == ["G24"]
     assert not r.supera_criteri

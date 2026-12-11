@@ -1,9 +1,10 @@
 """Schema della risposta del modello e validazione del testo grezzo."""
 
 import json
+import re
 from typing import Optional
 
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, Field, ValidationError, field_validator
 
 from app.models import Categoria, Priorita
 
@@ -15,6 +16,14 @@ class PropostaClassificazione(BaseModel):
     bozza_risposta: str
     confidenza: float = Field(ge=0, le=1)
     motivazione: str = Field(max_length=300)
+
+    @field_validator("bozza_risposta")
+    @classmethod
+    def bozza_senza_link(cls, valore: str) -> str:
+        # ERR-5: la bozza non contiene link. Lo chiede il prompt, lo verifica il codice.
+        if re.search(r"https?://|www\.", valore, re.IGNORECASE):
+            raise ValueError("la bozza di risposta contiene un link")
+        return valore
 
 
 def valida_risposta_modello(testo: str) -> Optional[PropostaClassificazione]:

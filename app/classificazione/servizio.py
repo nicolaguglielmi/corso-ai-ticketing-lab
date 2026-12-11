@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 
+from app.privacy import maschera
 from app.classificazione.provider import (
     ClassificatoreProvider,
     ProviderNonDisponibile,
@@ -25,7 +26,8 @@ class EsitoClassificazione:
 
 def costruisci_prompt(titolo: str, descrizione: str, versione: str = VERSIONE_PROMPT) -> str:
     modello = (CARTELLA_PROMPT / f"classificazione_{versione}.md").read_text(encoding="utf-8")
-    return modello.replace("{titolo}", titolo).replace("{descrizione}", descrizione)
+    # AC-4: email e telefoni non escono verso il modello
+    return modello.replace("{titolo}", maschera(titolo)).replace("{descrizione}", maschera(descrizione))
 
 
 def classifica_ticket(

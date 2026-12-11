@@ -7,7 +7,6 @@ Regole: nessuno strumento scrive; il database si apre in sola lettura;
 email e telefoni non escono mai, nemmeno dentro la descrizione.
 """
 
-import re
 import sqlite3
 import sys
 from pathlib import Path
@@ -20,17 +19,12 @@ from mcp.server.mcpserver import MCPServer  # noqa: E402
 from mcp.types import ToolAnnotations  # noqa: E402
 
 from app import config  # noqa: E402
+from app.privacy import maschera  # noqa: E402
 
 KB = RADICE / "docs" / "kb"
-_EMAIL = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
-_TELEFONO = re.compile(r"\+?\d[\d .-]{7,}\d")
 SOLA_LETTURA = ToolAnnotations(readOnlyHint=True)
 
 server = MCPServer("ticketing", instructions="Ticketing del supporto interno, in sola lettura.")
-
-
-def maschera(testo: str) -> str:
-    return _TELEFONO.sub("[telefono]", _EMAIL.sub("[email]", testo))
 
 
 def _connessione() -> sqlite3.Connection:

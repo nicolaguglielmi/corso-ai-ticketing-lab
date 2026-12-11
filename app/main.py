@@ -50,7 +50,7 @@ def _get_ticket_or_404(conn, ticket_id: int):
 
 @app.post("/tickets", response_model=Ticket, status_code=201)
 def crea_ticket(payload: TicketCreate):
-    log.info("Nuovo ticket ricevuto: %s", payload.model_dump())
+    log.info("Nuovo ticket ricevuto (titolo di %d caratteri)", len(payload.titolo))
 
     valida_titolo(payload.titolo)
     valida_descrizione(payload.descrizione)
@@ -172,7 +172,7 @@ def statistiche():
 
 @app.delete("/tickets/{ticket_id}", status_code=204)
 def cancella_ticket(ticket_id: int, x_admin_token: Optional[str] = Header(default=None)):
-    if x_admin_token != config.ADMIN_TOKEN:
+    if not config.ADMIN_TOKEN or x_admin_token != config.ADMIN_TOKEN:
         raise HTTPException(status_code=403, detail="Operazione non autorizzata")
     with get_conn() as conn:
         _get_ticket_or_404(conn, ticket_id)
