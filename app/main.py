@@ -9,6 +9,7 @@ from fastapi import FastAPI, Header, HTTPException
 
 from app import config
 from app.db import get_conn, init_db
+from app.suggerimento_kb import suggerisci, titolo_articolo
 from app.validazione import valida_descrizione, valida_email, valida_titolo
 from app.models import (
     CambioStato,
@@ -155,6 +156,17 @@ def elenca_commenti(ticket_id: int):
             "SELECT * FROM commenti WHERE ticket_id = ? ORDER BY id", (ticket_id,)
         ).fetchall()
     return [Commento(**dict(r)) for r in rows]
+
+
+@app.get("/tickets/{ticket_id}/suggerimento-kb")
+def suggerimento_kb(ticket_id: int):
+    """L'articolo della base di conoscenza più adatto al ticket, oppure nessuno."""
+    with get_conn() as conn:
+        row = _get_ticket_or_404(conn, ticket_id)
+    codice = suggerisci(row["titolo"], row["descrizione"])
+    if codice is None:
+        return {"articolo": None}
+    return {"articolo": {"codice": codice, "titolo": titolo_articolo(codice)}}
 
 
 @app.get("/stats")

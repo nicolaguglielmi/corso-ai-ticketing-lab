@@ -1,6 +1,6 @@
 # Ticketing interno: repository del corso
 
-Repository del corso "Design e integrazione di soluzioni IA-enabled". Contiene un sistema di ticketing interno, per ora **senza IA**: API REST in Python con FastAPI e SQLite. Nelle prossime sessioni ci aggiungeremo il componente che propone categoria, priorità e bozza di risposta.
+Repository del corso "Design e integrazione di soluzioni IA-enabled". Contiene un sistema di ticketing interno, API REST in Python con FastAPI e SQLite. Durante il corso ci abbiamo aggiunto, una sessione alla volta, un componente che propone categoria, priorità e bozza di risposta, la misura sul golden dataset, un server MCP in sola lettura, test avversariali e il suggerimento dell'articolo della base di conoscenza.
 
 ## Requisiti
 
@@ -46,25 +46,34 @@ uvicorn app.main:app --reload            # API su http://127.0.0.1:8000/docs
 ## Struttura
 
 ```
-app/        codice dell'API
-tests/      test automatici (pytest)
-docs/       processo di supporto, categorie, architettura, base di conoscenza (kb/),
-            template SDD (templates/), richieste del product owner (richieste/), specifiche (specs/),
-            materiali di riferimento (riferimento/), stime di costo e latenza
-data/       ticket di esempio, golden dataset di 40 ticket, risposte registrate del modello
-prompts/    prompt versionati
-scripts/    utilità
-LAB-S1.md   istruzioni dei lab della sessione 1
-LAB-S2.md   istruzioni dei lab della sessione 2
-LAB-S3.md   istruzioni dei lab della sessione 3
-LAB-S4.md   istruzioni dei lab della sessione 4
-CLAUDE.md   istruzioni di progetto per Claude Code
-NOTE.md     il tuo diario di lab
+app/                codice dell'API
+app/classificazione/ componente di classificazione: schema, provider, servizio, misura
+app/mcp_ticketing.py server MCP in sola lettura (sessione 5)
+app/suggerimento_kb.py suggerimento dell'articolo KB (sessione 7)
+tests/              test automatici (pytest)
+docs/               processo di supporto, categorie, architettura, base di conoscenza (kb/),
+                    template SDD (templates/), richieste del product owner (richieste/), specifiche (specs/),
+                    materiali di riferimento (riferimento/), stime di costo e latenza
+data/               ticket di esempio, golden dataset di 40 ticket, risposte registrate del modello,
+                    articoli KB attesi
+prompts/            prompt versionati
+scripts/            carica_esempi.py, valuta.py (misura della classificazione), valuta_kb.py
+.github/workflows/  CI: pytest a ogni pull request
+CLAUDE.md           istruzioni di progetto per Claude Code
+NOTE.md             il tuo diario di lab
 ```
 
 ## Lab
 
-- Sessione 1: [LAB-S1.md](LAB-S1.md)
-- Sessione 2: [LAB-S2.md](LAB-S2.md), soluzioni della sessione 1 in [SOLUZIONI-S1.md](SOLUZIONI-S1.md)
-- Sessione 3: [LAB-S3.md](LAB-S3.md), skill SDD di riferimento in [docs/riferimento/](docs/riferimento/README.md)
-- Sessione 4: [LAB-S4.md](LAB-S4.md), PRD di riferimento della classificazione in [docs/riferimento/specs/](docs/riferimento/specs/classificazione/prd.md)
+| Sessione | Tema | Istruzioni | Punto di partenza |
+| --- | --- | --- | --- |
+| 1 | Capire un repository con Claude Code, CLAUDE.md, MCP | [LAB-S1.md](LAB-S1.md) | `s1-start` |
+| 2 | Dal vibe coding alla specifica | [LAB-S2.md](LAB-S2.md), soluzioni della 1 in [SOLUZIONI-S1.md](SOLUZIONI-S1.md) | `s2-start` |
+| 3 | Le skill SDD e la specifica della classificazione | [LAB-S3.md](LAB-S3.md), skill di riferimento in [docs/riferimento/](docs/riferimento/README.md) | `s3-start` |
+| 4 | Dal design al primo codice | [LAB-S4.md](LAB-S4.md) | `s4-start` |
+| 5 | Misurare e collegare: golden dataset, prompt v2, server MCP | [LAB-S5.md](LAB-S5.md) | `s5-start` |
+| 6 | Agenti e sicurezza: subagent revisore, test avversariali, CI | [LAB-S6.md](LAB-S6.md) | `s6-start` |
+| 7 | Progetto di gruppo: il suggerimento dell'articolo KB | [LAB-S7.md](LAB-S7.md) | `s7-start` |
+| 8 | Demo, test finale, roadmap | [LAB-S8.md](LAB-S8.md) | `s8-start` |
+
+Le soluzioni di riferimento di ogni sessione sono nel tag della sessione successiva; quelle della sessione 7 sono in `s8-start`.
