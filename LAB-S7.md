@@ -2,7 +2,7 @@
 
 Oggi lavorate in due gruppi sulla **stessa feature nuova** del ticketing, con tutto il flusso del corso: specifica, design, test prima del codice, misura, revisione di sicurezza. Il 18/12 i due gruppi presentano le loro soluzioni allo stesso problema, e vediamo chi supera il criterio di Laura e come.
 
-Per buona parte del pomeriggio **lavorate in autonomia**: il docente non è in aula. Queste istruzioni bastano per arrivare in fondo. Quando qualcosa vi blocca, scrivetelo nel diario del gruppo e andate avanti con il passo successivo: lo riprendiamo insieme.
+Per buona parte del pomeriggio **lavorate in autonomia**, come un team vero: il docente passa nelle stanze solo se lo chiamate. Queste istruzioni bastano per arrivare in fondo. Quando qualcosa vi blocca, scrivetelo nel diario del gruppo e andate avanti con il passo successivo: lo riprendiamo insieme.
 
 ## Il progetto: suggerire l'articolo della base di conoscenza
 
@@ -127,7 +127,7 @@ Ruoli: Tempo …, Volante …, Revisore …, Diario …, Voci a turno …
 - …
 ```
 
-## Se vi bloccate (e il docente non c'è)
+## Se vi bloccate
 
 1. **Dieci minuti al massimo** su un blocco. Poi scrivetelo nel diario, con il messaggio di errore, e passate al passo successivo.
 2. Prima di chiedere a Claude Code di correggere, chiedetegli di **spiegare** l'errore. Poi decidete voi.
@@ -135,7 +135,7 @@ Ruoli: Tempo …, Volante …, Revisore …, Diario …, Voci a turno …
 4. Claude Code vuole modificare file fuori dal vostro progetto (per esempio `app/classificazione/`): fermatelo. Non serve.
 5. Un requisito non è chiaro: la risposta di Laura che vi serve non c'è? Decidete voi la cosa più ragionevole e scrivetela nel diario come decisione. Si rivede in plenaria.
 
-Regole d'aula che valgono anche senza docente: nessun diff si accetta senza averlo letto; un test conta se l'avete visto fallire; il modello propone, la persona decide.
+Regole d'aula che valgono anche in autonomia: nessun diff si accetta senza averlo letto; un test conta se l'avete visto fallire; il modello propone, la persona decide.
 
 ## Compiti per venerdì 18/12
 
